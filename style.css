@@ -1,0 +1,257 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --blue: #2563eb;
+    --dark: #172554;
+    --light: #f1f5f9;
+    --white: #ffffff;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+.skip {
+    position: absolute;
+    left: -9999px;
+}
+
+.skip:focus {
+    left: 10px;
+    top: 10px;
+    background: white;
+    padding: 10px;
+    z-index: 10;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: var(--blue);
+    font-size: 28px;
+}
+
+.navbar ul {
+    display: flex;
+    gap: 22px;
+    list-style: none;
+    flex-wrap: wrap;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #334155;
+}
+
+.navbar a:hover {
+    color: var(--blue);
+}
+
+.btn, button {
+    display: inline-block;
+    background: var(--blue);
+    color: white !important;
+    padding: 11px 22px;
+    border: none;
+    border-radius: 25px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn:hover, button:hover {
+    background: var(--dark);
+    transform: translateY(-3px);
+}
+
+.hero {
+    min-height: 400px;
+    padding: 100px 10%;
+    text-align: center;
+    background: linear-gradient(120deg, #dbeafe, #eff6ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 1s ease;
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--dark);
+    max-width: 850px;
+    margin: auto;
+}
+
+.hero p {
+    margin: 20px auto;
+    max-width: 650px;
+}
+
+section {
+    padding: 65px 8%;
+    text-align: center;
+}
+
+section h2 {
+    margin-bottom: 30px;
+    color: var(--dark);
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.category {
+    background: var(--light);
+    padding: 30px;
+    border-radius: 12px;
+    font-size: 30px;
+    transition: 0.3s;
+}
+
+.category p {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.category:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 5px 15px #00000015;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.course {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px #00000015;
+    transition: 0.3s;
+    text-align: left;
+}
+
+.course:hover {
+    transform: translateY(-7px);
+}
+
+.course img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.course-info {
+    padding: 20px;
+}
+
+.price {
+    color: var(--blue);
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.review {
+    background: var(--light);
+    padding: 30px;
+    border-radius: 12px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 500px;
+    margin: auto;
+    text-align: left;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font: inherit;
+}
+
+textarea {
+    min-height: 100px;
+}
+
+footer {
+    background: var(--dark);
+    color: white;
+    padding: 35px;
+    text-align: center;
+}
+
+footer h2 {
+    color: white;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    .navbar ul {
+        justify-content: center;
+    }
+
+    .category-grid,
+    .course-grid,
+    .review-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 65px 7%;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .category-grid,
+    .course-grid,
+    .review-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
